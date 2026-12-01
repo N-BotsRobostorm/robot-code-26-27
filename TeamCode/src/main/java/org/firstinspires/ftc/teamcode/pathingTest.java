@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerBar;
 
 @Autonomous(name = "AutoPath", group = "Autonomous", preselectTeleOp = "mainEntryPoint")
 public class pathingTest extends LinearOpMode {
@@ -28,20 +29,16 @@ public class pathingTest extends LinearOpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-
-
-
-    private final Pose start = poseFactory.of(61.2799, 10.4199, 270);
-    private final Pose point1 = poseFactory.of(61.0837, 21.5943, 134);
-    private final Pose point2 = poseFactory.of(13.9074, 47.1533, -178.6421);
+    private final Pose start = poseFactory.of(62.4766, 9.7907, 270);
+    private final Pose point1 = poseFactory.of(62.4037, 21.8143, 134);
+    private final Pose point2 = poseFactory.of(12.5875, 47.3733, -179.2591);
     private final Pose point2Control1 = poseFactory.of(35.9157, 47.675, 0);
-    private final Pose point3Start = poseFactory.of(13.9074, 47.1533, 178);
-    private final Pose point3 = poseFactory.of(33.0353, 107.8995, 0);
-    private final Pose point4 = poseFactory.of(60.0373, 133.3625, 89.9594);
-    private final Pose point4Control1 = poseFactory.of(60.018, 106.1734, 0);
-    private final Pose point5Start = poseFactory.of(60.0373, 133.3625, 90);
-    private final Pose point5 = poseFactory.of(12.3838, 120.7948, 0);
-    private final Pose point5Control1 = poseFactory.of(44.529, 91.3071, 0);
+    private final Pose point3Start = poseFactory.of(12.5875, 47.3733, 178);
+    private final Pose point3 = poseFactory.of(67.0727, 8.8979, -90);
+    private final Pose point4 = poseFactory.of(12.0786, 91.7837, -86.6696);
+    private final Pose point4Control1 = poseFactory.of(65.9579, 52.495, 0);
+    private final Pose point4Control2 = poseFactory.of(16.6757, 12.7855, 0);
+
 
     //define modules
 
@@ -49,20 +46,40 @@ public class pathingTest extends LinearOpMode {
     private final Intake intake = new Intake();
     private final Feeder uptoyou = new Feeder();
 
+    private final FlowerBar flowerbar = new FlowerBar();
 
 
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
+                instant(() -> shooter.run(true)),
+                waitUntil(shooter::atTragetVelocity),
+                instant(() -> intake.run(true)),
+                instant(() -> uptoyou.run(true)),
+                waitMs(8000),
                 follow(follower, path1()),
+                instant(() -> {
+                    flowerbar.run(true);
+                    uptoyou.run(false);
+                }),
                 follow(follower, path2()),
+                waitMs(3000),
+                instant(() -> flowerbar.run(false)),
                 follow(follower, path3()),
+                instant(() -> {
+                    uptoyou.run(true);
+                }),
+                waitMs(5000),
                 follow(follower, path4()),
-                follow(follower, path5()),
 
-                instant(() -> follower.stop())
 
+                instant(() -> {
+                    follower.stop();
+                    uptoyou.run(false);
+                    shooter.run(false);
+                    intake.run(false);
+                })
         );
     }
 
@@ -73,6 +90,7 @@ public class pathingTest extends LinearOpMode {
         shooter.init(hardwareMap);
         uptoyou.init(hardwareMap);
         intake.init(hardwareMap);
+        flowerbar.init(hardwareMap);
 
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
@@ -99,8 +117,6 @@ public class pathingTest extends LinearOpMode {
         }
     }
 
-
-
     public Path path1() {
         return Paths.line(start, point1).linear(start, point1);
     }
@@ -114,10 +130,7 @@ public class pathingTest extends LinearOpMode {
     }
 
     public Path path4() {
-        return Paths.curve(point3, point4Control1, point4).tangent();
+        return Paths.curve(point3, point4Control1, point4Control2, point4).reverseTangent();
     }
 
-    public Path path5() {
-        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
-    }
 }

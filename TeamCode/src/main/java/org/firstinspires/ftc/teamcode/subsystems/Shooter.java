@@ -6,9 +6,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Shooter {
 
-    private static final double MAX_VELOCITY = 2380;
+    private static final double MAX_VELOCITY = 2350;
 
-    private static final double DEFAULT_POWER = 0.575;
+    private static final double DEFAULT_POWER = 0.57;
     private static final double MIN_POWER = -1;
     private static final double MAX_POWER = 1;
 
@@ -46,5 +46,10 @@ public class Shooter {
 
     public double printVelocity() {
         return motor.getVelocity();
+    }
+
+    public boolean atTragetVelocity(){
+        double current_Velocity = power * MAX_VELOCITY;
+        return Math.abs(motor.getVelocity() - current_Velocity) < 75;
     }
 }
