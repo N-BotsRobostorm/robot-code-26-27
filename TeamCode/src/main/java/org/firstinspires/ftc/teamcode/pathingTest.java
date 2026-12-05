@@ -29,8 +29,8 @@ public class pathingTest extends LinearOpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(62.4766, 9.7907, 270);
-    private final Pose point1 = poseFactory.of(62.4037, 21.8143, 134);
+    private final Pose start = poseFactory.of(61.3767, 8.9108, 270);
+    private final Pose point1 = poseFactory.of(60.8638, 21.5943, 134);
     private final Pose point2 = poseFactory.of(12.5875, 47.3733, -179.2591);
     private final Pose point2Control1 = poseFactory.of(35.9157, 47.675, 0);
     private final Pose point3Start = poseFactory.of(12.5875, 47.3733, 178);
@@ -38,7 +38,6 @@ public class pathingTest extends LinearOpMode {
     private final Pose point4 = poseFactory.of(12.0786, 91.7837, -86.6696);
     private final Pose point4Control1 = poseFactory.of(65.9579, 52.495, 0);
     private final Pose point4Control2 = poseFactory.of(16.6757, 12.7855, 0);
-
 
     //define modules
 
