@@ -26,13 +26,14 @@ public class Shooter {
     public void init(HardwareMap hw) {
         motor = hw.get(DcMotorEx.class, "shooter");
         motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     public void run(boolean active) {
         if(active) {
             motor.setVelocity(power * MAX_VELOCITY);
         } else {
-            motor.setVelocity(0);
+            motor.setPower(0);
         }
     }
 
