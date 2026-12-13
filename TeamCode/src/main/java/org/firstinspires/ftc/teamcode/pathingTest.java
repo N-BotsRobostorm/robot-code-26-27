@@ -53,23 +53,25 @@ public class pathingTest extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 instant(() -> shooter.run(true)),
-                waitUntil(shooter::atTragetVelocity),
-                instant(() -> intake.run(true)),
+                //waitUntil(shooter::atTragetVelocity),
+                waitMs(5000),
                 instant(() -> uptoyou.run(true)),
-                waitMs(8000),
+                waitMs(110),
+                instant(() -> intake.run(true)),
+                waitMs(7500),
                 follow(follower, path1()),
                 instant(() -> {
                     flowerbar.run(true);
                     uptoyou.run(false);
                 }),
                 follow(follower, path2()),
-                waitMs(3000),
+                waitMs(2000),
                 instant(() -> flowerbar.run(false)),
                 follow(follower, path3()),
                 instant(() -> {
                     uptoyou.run(true);
                 }),
-                waitMs(5000),
+                waitMs(4000),
                 follow(follower, path4()),
 
 

@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
+import org.firstinspires.ftc.teamcode.subsystems.PedroDriveTrain;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerBar;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -17,12 +17,12 @@ public class entryPoint extends LinearOpMode {
     //Tuning constants
     private static final long   BUTTON_DEBOUNCE_MS = 200;
     private static final double TRIGGER_THRESHOLD = 0.3;
-    private static final double SHOOTER_POWER_STEP = 0.005;
+    private static final double SHOOTER_POWER_STEP = 0.0005;
     private static final double SLOW_SCALE = 0.5;
     private static final double PRECISION_SCALE = 0.25;
 
     //Subsystems
-    private final DriveTrain drive = new DriveTrain();
+    private final PedroDriveTrain drive = new PedroDriveTrain();
     private final Intake intake = new Intake();
     private final Shooter shooter = new Shooter();
     private final Feeder feeder = new Feeder();
@@ -47,7 +47,7 @@ public class entryPoint extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
-        drive.resetHeading();
+        //drive.resetHeading();
 
         while (opModeIsActive()) {
             handleDrive();
@@ -70,16 +70,17 @@ public class entryPoint extends LinearOpMode {
     // Gamepad 1: driving
 
     private void handleDrive() {
-        if (gamepad1.a) {
-            drive.resetHeading();
-        }
+
+        //if (gamepad1.a) {
+            //drive.resetHeading();
+        //}
 
         // Joystick forward is negative, so negate Y
         double y  = -gamepad1.left_stick_y;
         double x  = gamepad1.left_stick_x;
         double rx = gamepad1.right_stick_x;
 
-        drive.driveFieldRelative(x, y, rx, getSpeedScale());
+        drive.driveFieldRelative(x, y, rx);
     }
 
     private double getSpeedScale() {
@@ -126,7 +127,7 @@ public class entryPoint extends LinearOpMode {
     // Telemetry
 
     private void updateTelemetry() {
-        drive.addTelemetry(telemetry);
+        drive.getTelementry(telemetry);
         telemetry.addData("Shooter Power: ", shooter.getPowerPercent());
         telemetry.addData("current Velocity: ", shooter.printVelocity());
         telemetry.update();

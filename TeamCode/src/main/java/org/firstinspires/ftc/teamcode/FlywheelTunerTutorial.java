@@ -28,7 +28,7 @@ public class FlywheelTunerTutorial extends OpMode {
     double curTargetVelocity = highVelocity;
 
     // Initial PIDF coefficients for tuning.
-    double F = 4.2851; // Feedforward gain to counteract constant forces like friction.
+    double F = 4.285; // Feedforward gain to counteract constant forces like friction.
     double P = 168.0910;    // Proportional gain to correct error based on how far off the velocity is.
 
     // Array of step sizes for making fine or coarse adjustments to P and F.
