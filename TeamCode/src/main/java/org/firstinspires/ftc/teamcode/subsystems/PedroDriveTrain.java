@@ -12,21 +12,22 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "Example TeleOp")
+
 public class PedroDriveTrain {
 
     private Follower follower;
 
-    public void init(HardwareMap hw) {
+    public void init(HardwareMap hw, Pose position) {
         follower = Constants.create(hw);
+        follower.setPose(position);
     }
 
     public void driveFieldRelative(double x, double y, double rx) {
 
         DrivePowers powers = ManualDrive.fieldCentric(
-                -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x,
+                y,
+                x,
+                rx,
                 follower.pose().heading()
         );
 
@@ -40,5 +41,11 @@ public class PedroDriveTrain {
         t.addData("Robot Y", robotPose.y());
         t.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         // Math.toDegrees() is a built-in java method
+    }
+
+    public void resetHeading(){
+        Pose curPose = follower.pose();
+
+        follower.setPose(new Pose(curPose.x(), curPose.y(), 0));
     }
 }

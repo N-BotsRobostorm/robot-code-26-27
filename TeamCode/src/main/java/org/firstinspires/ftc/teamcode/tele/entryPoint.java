@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.tele;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -60,7 +61,7 @@ public class entryPoint extends LinearOpMode {
     // Setup
 
     private void initHardware() {
-        drive.init(hardwareMap);
+        drive.init(hardwareMap, new Pose(0,0,0));
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
         feeder.init(hardwareMap);
@@ -71,9 +72,9 @@ public class entryPoint extends LinearOpMode {
 
     private void handleDrive() {
 
-        //if (gamepad1.a) {
-            //drive.resetHeading();
-        //}
+        if (gamepad1.a) {
+            drive.resetHeading();
+        }
 
         // Joystick forward is negative, so negate Y
         double y  = -gamepad1.left_stick_y;
