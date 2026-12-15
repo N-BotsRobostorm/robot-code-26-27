@@ -17,6 +17,9 @@ public class Turret {
     final double MAX_TURRET_DEGREE = 200.0;
     double robotHeading;
 
+    double targetX = 58;
+    double targetY;
+
     public void init(HardwareMap hw){
         //We Define our motor, Clear any memory of previous pos and then set the mode
         motor = hw.get(DcMotorEx.class, "turretMotor");
@@ -25,7 +28,7 @@ public class Turret {
         motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 
-    public void run(Pose curPose, double targetX, double targetY){
+    public void run(Pose curPose){
         robotHeading = Math.toDegrees(curPose.heading());
 
         double dX = targetX - curPose.x();
@@ -40,7 +43,16 @@ public class Turret {
         motor.setPower(0.8);
     }
 
+    public void calculateTarget(Pose curPose){
+        if(curPose.x() > 70.0) {
+            targetY = 80;
+        } else {
+            targetY = 60;
+        }
+    }
+
     public void getTelemetry(Telemetry t){
         t.addData("Turret Current Heading ", robotHeading);
+        t.addData("Current TargetY ", targetY);
     }
 }

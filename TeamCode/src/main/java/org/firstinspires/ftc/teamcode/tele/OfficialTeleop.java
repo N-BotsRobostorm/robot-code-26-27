@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.tele;
 
 import com.pedropathing.follower.Follower;
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -14,7 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.Turret;
 import org.firstinspires.ftc.teamcode.util.DebouncedToggle;
 
 @TeleOp(name = "Teleop")
-public class drivingTest extends LinearOpMode{
+public class OfficialTeleop extends LinearOpMode{
 
     public PedroDriveTrain drive = new PedroDriveTrain();
     public Feeder uptoyou = new Feeder();
@@ -75,7 +74,8 @@ public class drivingTest extends LinearOpMode{
         flowerBar.run(flowerBarState);
 
         if(autoAimState){
-            turret.run(follower.pose(), 0, 0);
+            turret.calculateTarget(follower.pose());
+            turret.run(follower.pose());
         }
 
         if(gamepad1.startWasPressed()) {drive.resetHeading();}
