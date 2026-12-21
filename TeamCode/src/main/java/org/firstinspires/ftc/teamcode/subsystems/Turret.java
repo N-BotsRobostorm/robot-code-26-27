@@ -28,13 +28,20 @@ public class Turret {
         motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 
+    //This Creates a triangle with the base of dY and the height of dX, Those to variables
+    //are then put into a function that uses arcTangent to simulate the angle between dY and the
+    //hypotenuse. That angle is the angle we need to look at.
     public void run(Pose curPose){
         robotHeading = Math.toDegrees(curPose.heading());
 
+        //Needed to create the Base and Height of the triangle
         double dX = targetX - curPose.x();
         double dY = targetY - curPose.y();
 
+        //Needed to calculate the angle
         double worldDegrees = Math.toDegrees(Math.atan2(dY, dX));
+
+        //needed so we don't accidentally snap all our wires due to an overturn
         double relDegrees = AngleUnit.normalizeDegrees(worldDegrees - robotHeading);
         double clampedDegrees = Range.clip(relDegrees, -MAX_TURRET_DEGREE, MAX_TURRET_DEGREE);
 
