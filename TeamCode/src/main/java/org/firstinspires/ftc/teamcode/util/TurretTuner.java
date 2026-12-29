@@ -16,7 +16,7 @@ public class TurretTuner extends LinearOpMode {
         waitForStart();
 
         while(opModeIsActive()){
-            turret.tune(-gamepad2.left_stick_x);
+            turret.tune(gamepad2.left_stick_x);
         }
     }
 }

@@ -14,15 +14,15 @@ public class Shooter {
     //Allows to change current power
 
     //VERY IMPORTANTT THAT THIS IS 0.985, MAY CHANGE IN FUTURE
-    private static final double DEFAULT_POWER = 0.9725;
+    private static final double DEFAULT_POWER = 0.2;
     private static final double MIN_POWER = -1;
     private static final double MAX_POWER = 1;
 
     //Used for PIDF settings
-    private static final double P = 4.2851;
+    private static final double P = 4;
     private static final double I = 0.0;
     private static final double D = 0.0;
-    private static final double F = 168.09190;
+    private static final double F = 50;
 
     //Needs to be DcMotorEx for extra benefits
     private DcMotorEx motor;

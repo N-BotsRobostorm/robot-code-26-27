@@ -50,8 +50,16 @@ public class Turret {
         motor.setPower(0.8);
     }
 
-    public void tune(double power){
-        motor.setPower(power);
+
+
+
+
+    public void tune(double stickInput) {
+        if (motor.getMode() != DcMotor.RunMode.RUN_USING_ENCODER) {
+            motor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        }
+        double maxVelocity = 300.0; // ticks per second
+        motor.setVelocity(stickInput * maxVelocity);
     }
 
     public void calculateTarget(Pose curPose){

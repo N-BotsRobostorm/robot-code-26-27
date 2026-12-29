@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.tele;
 
-import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -24,7 +24,6 @@ public class OfficialTeleop extends LinearOpMode{
     public Turret turret = new Turret();
     public Shooter launcher = new Shooter();
     public Gate gate = new Gate();
-    public Follower follower;
 
     //toggles and buttons
 
@@ -58,9 +57,7 @@ public class OfficialTeleop extends LinearOpMode{
     };
 
     public void initHardware(){
-        follower = Constants.create(hardwareMap);
-
-        drive.init(hardwareMap, follower.pose());
+        drive.init(hardwareMap, new Pose(0,0,0));
         uptoyou.init(hardwareMap);
         launcher.init(hardwareMap);
         intake.init(hardwareMap);
@@ -88,8 +85,8 @@ public class OfficialTeleop extends LinearOpMode{
         flowerBar.run(flowerBarState);
 
         if(autoAimState){
-            turret.calculateTarget(follower.pose());
-            turret.run(follower.pose());
+            turret.calculateTarget(drive.getPose());
+            turret.run(drive.getPose());
         }
 
         if(gamepad1.aWasPressed()) {drive.resetHeading();}
