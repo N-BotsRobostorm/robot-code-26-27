@@ -50,6 +50,10 @@ public class Turret {
         motor.setPower(0.8);
     }
 
+    public void tune(double power){
+        motor.setPower(power);
+    }
+
     public void calculateTarget(Pose curPose){
         if(curPose.x() > 70.0) {
             targetY = 80;

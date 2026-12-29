@@ -4,8 +4,10 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Feeder;
 import org.firstinspires.ftc.teamcode.subsystems.FlowerBar;
+import org.firstinspires.ftc.teamcode.subsystems.Gate;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.PedroDriveTrain;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
@@ -21,6 +23,7 @@ public class OfficialTeleop extends LinearOpMode{
     public FlowerBar flowerBar = new FlowerBar();
     public Turret turret = new Turret();
     public Shooter launcher = new Shooter();
+    public Gate gate = new Gate();
     public Follower follower;
 
     //toggles and buttons
@@ -28,6 +31,8 @@ public class OfficialTeleop extends LinearOpMode{
     private final DebouncedToggle intakeToggle = new DebouncedToggle(BUTTON_DEBOUNCE_MS);
     private final DebouncedToggle launcherToggle = new DebouncedToggle(BUTTON_DEBOUNCE_MS);
     private final DebouncedToggle feederToggle = new DebouncedToggle(BUTTON_DEBOUNCE_MS);
+
+    private final DebouncedToggle gateToggle = new DebouncedToggle(BUTTON_DEBOUNCE_MS);
 
     private final DebouncedToggle aimToggle = new DebouncedToggle(BUTTON_DEBOUNCE_MS);
 
@@ -53,20 +58,29 @@ public class OfficialTeleop extends LinearOpMode{
     };
 
     public void initHardware(){
+        follower = Constants.create(hardwareMap);
+
         drive.init(hardwareMap, follower.pose());
         uptoyou.init(hardwareMap);
         launcher.init(hardwareMap);
         intake.init(hardwareMap);
         flowerBar.init(hardwareMap);
         turret.init(hardwareMap);
+        gate.init(hardwareMap);
     }
 
     public void handleMechanisms(){
         boolean intakeState = intakeToggle.update(gamepad2.a);
         boolean feederState = feederToggle.update(gamepad2.b);
-        boolean launcherState = launcherToggle.update(gamepad2.left_trigger >= TRIGGER_THRESHOLD);
+        boolean launcherState = launcherToggle.update(gamepad2.right_trigger >= TRIGGER_THRESHOLD);
         boolean autoAimState = aimToggle.update(gamepad2.left_trigger >= TRIGGER_THRESHOLD);
         boolean flowerBarState = flowerbarToggle.update(gamepad1.right_trigger >= TRIGGER_THRESHOLD);
+
+        if(gamepad2.x) {
+            gate.run(false);
+        } else if(gamepad2.y) {
+            gate.run(true);
+        }
 
         intake.run(intakeState);
         uptoyou.run(feederState);
@@ -78,7 +92,7 @@ public class OfficialTeleop extends LinearOpMode{
             turret.run(follower.pose());
         }
 
-        if(gamepad1.startWasPressed()) {drive.resetHeading();}
+        if(gamepad1.aWasPressed()) {drive.resetHeading();}
     };
 
 
