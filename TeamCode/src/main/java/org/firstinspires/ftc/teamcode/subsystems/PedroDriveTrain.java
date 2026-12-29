@@ -21,6 +21,8 @@ public class PedroDriveTrain {
 
     public void driveFieldRelative(double x, double y, double rx) {
 
+        follower.update();
+
         DrivePowers powers = ManualDrive.fieldCentric(
                 y,
                 x,
@@ -29,7 +31,6 @@ public class PedroDriveTrain {
         );
 
         follower.manual(powers);
-        follower.update();
     }
 
     public void getTelementry(Telemetry t){

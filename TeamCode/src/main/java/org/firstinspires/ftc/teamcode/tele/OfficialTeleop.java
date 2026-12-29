@@ -57,7 +57,7 @@ public class OfficialTeleop extends LinearOpMode{
     };
 
     public void initHardware(){
-        drive.init(hardwareMap, new Pose(0,0,0));
+        drive.init(hardwareMap, new Pose(0,0,-180));
         uptoyou.init(hardwareMap);
         launcher.init(hardwareMap);
         intake.init(hardwareMap);
